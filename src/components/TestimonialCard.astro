@@ -1,0 +1,36 @@
+---
+interface Props {
+  quote: string;
+  name: string;
+  role: string;
+  avatarImage: string;
+  delay?: string;
+}
+
+const { quote, name, role, avatarImage, delay } = Astro.props;
+---
+
+<div
+  data-animate
+  data-delay={delay}
+  class="bg-white border border-brand-border rounded-2xl p-9 shadow-brand-sm
+         transition-all duration-300 hover:shadow-brand-lg hover:-translate-y-1 hover:border-brand-200"
+>
+  <!-- Quote mark -->
+  <div class="font-display text-5xl text-brand-200 leading-none mb-2 select-none">"</div>
+
+  <p class="font-display italic text-[1.2rem] text-navy leading-relaxed mb-6">{quote}</p>
+
+  <div class="flex items-center gap-3.5">
+    <img
+      src={avatarImage}
+      alt={`${name} portrait`}
+      loading="lazy"
+      class="w-11 h-11 rounded-full flex-shrink-0 object-cover"
+    />
+    <div>
+      <p class="font-semibold text-[0.9rem] text-navy">{name}</p>
+      <p class="text-[0.8rem] text-brand-muted">{role}</p>
+    </div>
+  </div>
+</div>

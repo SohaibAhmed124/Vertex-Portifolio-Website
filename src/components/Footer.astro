@@ -1,0 +1,77 @@
+---
+const cols = [
+  {
+    title: 'Company',
+    links: [
+      { label: 'About Us',      href: '/about' },
+      { label: 'Services',      href: '/services' },
+      { label: 'Case Studies',  href: '/case-studies' },
+      { label: 'Blog',          href: '/blog' },
+    ],
+  },
+  {
+    title: 'Services',
+    links: [
+      { label: 'Brand Strategy',    href: '/services' },
+      { label: 'Digital Design',    href: '/services' },
+      { label: 'Growth Marketing',  href: '/services' },
+      { label: 'Consulting',        href: '/services' },
+    ],
+  },
+  {
+    title: 'Connect',
+    links: [
+      { label: 'LinkedIn',  href: '#' },
+      { label: 'Twitter / X', href: '#' },
+      { label: 'Dribbble',  href: '#' },
+      { label: 'Contact',   href: '/contact' },
+    ],
+  },
+];
+---
+
+<footer class="bg-navy text-white/70 pt-16 pb-8">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-10">
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] gap-10 lg:gap-12 mb-12">
+
+      <!-- Brand col -->
+      <div>
+        <a href="/" class="font-display text-[2rem] text-white font-medium block mb-4 hover:opacity-80 transition-opacity">
+          Vertex<span class="text-brand-400">.</span>
+        </a>
+        <p class="text-sm leading-7 text-white/55 max-w-[260px]">
+          A creative strategy studio crafting brands and digital experiences that drive growth and inspire action.
+        </p>
+      </div>
+
+      <!-- Link cols -->
+      {cols.map((col) => (
+        <div>
+          <p class="font-semibold text-white text-xs uppercase tracking-[0.06em] mb-5">{col.title}</p>
+          <ul class="space-y-2.5">
+            {col.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-sm text-white/55 transition-colors duration-200 hover:text-brand-300"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-white/10 pt-7 flex flex-col sm:flex-row justify-between items-center gap-3">
+      <p class="text-[0.8125rem] text-white/40">© 2025 Vertex Studio. All rights reserved.</p>
+      <div class="flex gap-5">
+        <a href="#" class="text-[0.8125rem] text-white/40 hover:text-white/70 transition-colors">Privacy Policy</a>
+        <a href="#" class="text-[0.8125rem] text-white/40 hover:text-white/70 transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>

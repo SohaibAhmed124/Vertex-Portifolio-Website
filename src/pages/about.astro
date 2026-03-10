@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import CTABanner from '../components/CTABanner.astro';
+import Icon from '../components/Icon.astro';
+
+const stats = [
+  { num: '150+', label: 'Projects Completed' },
+  { num: '40+', label: 'Countries Reached' },
+  { num: '12yr', label: 'Of Excellence' },
+];
+
+const values = [
+  { icon: 'purpose', title: 'Purpose', desc: 'Every decision guided by clear, intentional purpose.' },
+  { icon: 'integrity', title: 'Integrity', desc: 'Honest communication and transparent processes, always.' },
+  { icon: 'innovation', title: 'Innovation', desc: 'Curiosity and creativity at the heart of everything we do.' },
+  { icon: 'excellence', title: 'Excellence', desc: 'Uncompromising standards that deliver exceptional results.' },
+];
+
+const team = [
+  { name: 'Elara West', role: 'Founder & CEO', image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80' },
+  { name: 'Marcus Reid', role: 'Creative Director', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80' },
+  { name: 'Priya Sharma', role: 'Head of Strategy', image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=900&q=80' },
+  { name: 'Leo Nakamura', role: 'Lead Developer', image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80' },
+];
+---
+
+<Layout title="About Us" description="Learn about the Vertex team, builders, strategists, and dreamers crafting brands since 2012.">
+  <PageHero
+    eyebrow="Our Story"
+    title="We're Builders, Strategists &"
+    titleEm="Dreamers"
+    description="Founded in 2012, Vertex has grown from a two-person studio into a full-service creative agency trusted by forward-thinking businesses worldwide."
+  />
+
+  <section class="py-24 md:py-28">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+        <div>
+          <p data-animate class="section-label">Mission</p>
+          <h2 data-animate data-delay="1" class="font-display font-medium text-display-lg text-navy">
+            We Create Work That Matters
+          </h2>
+          <p data-animate data-delay="2" class="text-[1rem] text-brand-slate leading-[1.8] mb-5">
+            Our mission is simple: help businesses grow by combining strategic clarity with exceptional
+            creative execution. We believe great design is not just beautiful, it solves real problems.
+          </p>
+          <p data-animate data-delay="3" class="text-[1rem] text-brand-slate leading-[1.8]">
+            Every project is driven by deep research, honest collaboration, and a relentless pursuit
+            of outcomes that move the needle.
+          </p>
+        </div>
+
+        <div data-animate data-delay="2" class="bg-brand-50 rounded-[40px] p-10 md:p-14 space-y-8">
+          {stats.map((s) => (
+            <div>
+              <p class="font-display text-[3.5rem] leading-none font-medium text-brand-300 mb-1">{s.num}</p>
+              <p class="font-semibold text-navy">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 md:py-28 bg-off-white">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-10">
+      <div class="text-center mb-14">
+        <p data-animate class="section-label justify-center">Core Values</p>
+        <h2 data-animate data-delay="1" class="font-display font-medium text-display-lg text-navy">What Drives Us</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {values.map((v, i) => (
+          <div
+            data-animate
+            data-delay={String(i + 1)}
+            class="bg-white border border-brand-border rounded-2xl p-9 text-center
+                   transition-all duration-300 hover:shadow-brand-lg hover:-translate-y-1 hover:border-brand-200"
+          >
+            <div class="w-14 h-14 rounded-2xl bg-brand-50 mx-auto mb-5 flex items-center justify-center">
+              <Icon name={v.icon} class="w-7 h-7 text-brand-600" title={v.title} />
+            </div>
+            <h3 class="font-display text-[1.25rem] font-medium text-navy mb-2">{v.title}</h3>
+            <p class="text-sm text-brand-muted leading-relaxed">{v.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 md:py-28">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-10">
+      <div class="text-center mb-14">
+        <p data-animate class="section-label justify-center">The Team</p>
+        <h2 data-animate data-delay="1" class="font-display font-medium text-display-lg text-navy">Meet Our People</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {team.map((member, i) => (
+          <div
+            data-animate
+            data-delay={String(i + 1)}
+            class="group bg-white border border-brand-border rounded-2xl overflow-hidden
+                   transition-all duration-300 hover:shadow-brand-lg hover:-translate-y-1 hover:border-brand-200"
+          >
+            <div class="h-56 overflow-hidden bg-brand-50">
+              <img
+                src={member.image}
+                alt={`${member.name} portrait`}
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="p-6">
+              <p class="font-semibold text-[1rem] text-navy mb-1">{member.name}</p>
+              <p class="text-[0.8125rem] text-brand-muted">{member.role}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-24 md:pb-28">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-10">
+      <CTABanner
+        eyebrow="Work With Us"
+        title="Let's Build Something Great Together"
+        description="We're always looking for exciting new projects. Tell us about yours."
+        btnLabel="Get In Touch"
+      />
+    </div>
+  </section>
+</Layout>

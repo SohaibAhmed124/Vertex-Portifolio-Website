@@ -1,0 +1,178 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+
+const infoItems = [
+  { icon: 'office', label: 'Office', value: '123 Design Quarter, Creative District, London EC1A 1BB' },
+  { icon: 'email', label: 'Email', value: 'hello@vertexstudio.com' },
+  { icon: 'phone', label: 'Phone', value: '+44 20 7946 0291' },
+  { icon: 'hours', label: 'Hours', value: 'Mon-Fri, 9:00am - 6:00pm GMT' },
+];
+---
+
+<Layout title="Contact Us" description="Get in touch with the Vertex team. We'd love to hear about your project.">
+  <PageHero
+    eyebrow="Get In Touch"
+    title="Let's Build Something"
+    titleEm="Great"
+    titleAfter="Together"
+    description="Have a project in mind? Fill out the form or reach out directly. We respond within 24 hours."
+  />
+
+  <section class="py-24 md:py-28">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-16 items-start">
+        <div>
+          <div data-animate class="bg-brand-50 rounded-3xl p-8 md:p-10 mb-6">
+            <h3 class="font-display text-[1.75rem] font-medium text-navy mb-8">Contact Information</h3>
+
+            {infoItems.map((item, i) => (
+              <div
+                data-animate
+                data-delay={String(i + 1)}
+                class="flex gap-4 items-start mb-7 last:mb-0"
+              >
+                <div class="w-11 h-11 rounded-[12px] bg-brand-100 flex items-center justify-center flex-shrink-0">
+                  <Icon name={item.icon} class="w-5 h-5 text-brand-600" title={item.label} />
+                </div>
+                <div>
+                  <p class="font-semibold text-[0.875rem] text-navy mb-1">{item.label}</p>
+                  <p class="text-[0.9rem] text-brand-muted">{item.value}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div data-animate data-delay="2" class="h-52 rounded-2xl overflow-hidden relative bg-brand-100">
+            <img
+              src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80"
+              alt="Vertex Studio office interior"
+              loading="lazy"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy/45 via-navy/10 to-transparent"></div>
+            <div class="absolute left-5 bottom-5 bg-white/90 backdrop-blur-md rounded-2xl px-4 py-3 shadow-brand-md">
+              <p class="text-[0.75rem] font-semibold tracking-[0.08em] uppercase text-brand-500 mb-1">Studio</p>
+              <p class="text-sm font-medium text-navy">London creative workspace</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          data-animate
+          data-delay="1"
+          class="bg-white border border-brand-border rounded-3xl p-8 md:p-12"
+        >
+          <h3 class="font-display text-[1.75rem] font-medium text-navy mb-2">Send Us a Message</h3>
+          <p class="text-[0.9rem] text-brand-muted mb-8">We typically respond within 24 hours on business days.</p>
+
+          <form class="space-y-5" onsubmit="return false;">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-[0.875rem] font-medium text-brand-slate mb-2">First Name</label>
+                <input
+                  type="text"
+                  placeholder="John"
+                  class="w-full px-4 py-3.5 border border-brand-border rounded-lg text-[0.9375rem] text-navy
+                         bg-white outline-none transition-all duration-200
+                         focus:border-brand-400 focus:shadow-[0_0_0_4px_rgba(14,141,230,0.1)]
+                         hover:border-brand-300"
+                />
+              </div>
+              <div>
+                <label class="block text-[0.875rem] font-medium text-brand-slate mb-2">Last Name</label>
+                <input
+                  type="text"
+                  placeholder="Doe"
+                  class="w-full px-4 py-3.5 border border-brand-border rounded-lg text-[0.9375rem] text-navy
+                         bg-white outline-none transition-all duration-200
+                         focus:border-brand-400 focus:shadow-[0_0_0_4px_rgba(14,141,230,0.1)]
+                         hover:border-brand-300"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[0.875rem] font-medium text-brand-slate mb-2">Email Address</label>
+              <input
+                type="email"
+                placeholder="john@company.com"
+                class="w-full px-4 py-3.5 border border-brand-border rounded-lg text-[0.9375rem] text-navy
+                       bg-white outline-none transition-all duration-200
+                       focus:border-brand-400 focus:shadow-[0_0_0_4px_rgba(14,141,230,0.1)]
+                       hover:border-brand-300"
+              />
+            </div>
+
+            <div>
+              <label class="block text-[0.875rem] font-medium text-brand-slate mb-2">Company</label>
+              <input
+                type="text"
+                placeholder="Your Company"
+                class="w-full px-4 py-3.5 border border-brand-border rounded-lg text-[0.9375rem] text-navy
+                       bg-white outline-none transition-all duration-200
+                       focus:border-brand-400 focus:shadow-[0_0_0_4px_rgba(14,141,230,0.1)]
+                       hover:border-brand-300"
+              />
+            </div>
+
+            <div>
+              <label class="block text-[0.875rem] font-medium text-brand-slate mb-2">Service Interested In</label>
+              <select
+                class="w-full px-4 py-3.5 border border-brand-border rounded-lg text-[0.9375rem] text-navy
+                       bg-white outline-none transition-all duration-200 appearance-none
+                       focus:border-brand-400 focus:shadow-[0_0_0_4px_rgba(14,141,230,0.1)]
+                       hover:border-brand-300"
+              >
+                <option>Brand Strategy</option>
+                <option>Digital Design</option>
+                <option>Growth Marketing</option>
+                <option>Content Strategy</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[0.875rem] font-medium text-brand-slate mb-2">Tell Us About Your Project</label>
+              <textarea
+                rows="5"
+                placeholder="Describe your project, goals, and timeline..."
+                class="w-full px-4 py-3.5 border border-brand-border rounded-lg text-[0.9375rem] text-navy
+                       bg-white outline-none transition-all duration-200 resize-y
+                       focus:border-brand-400 focus:shadow-[0_0_0_4px_rgba(14,141,230,0.1)]
+                       hover:border-brand-300"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              id="submit-btn"
+              class="btn-primary w-full justify-center text-base py-4"
+            >
+              <span id="btn-text">Send Message</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const btn = document.getElementById('submit-btn');
+  const text = document.getElementById('btn-text');
+
+  btn?.addEventListener('click', () => {
+    if (text) {
+      text.textContent = 'Message Sent';
+      btn.classList.add('bg-green-600', 'hover:bg-green-700');
+      btn.classList.remove('btn-primary');
+      setTimeout(() => {
+        text.textContent = 'Send Message';
+        btn.classList.remove('bg-green-600', 'hover:bg-green-700');
+        btn.classList.add('btn-primary');
+      }, 3000);
+    }
+  });
+</script>

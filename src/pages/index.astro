@@ -1,0 +1,254 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import CTABanner from '../components/CTABanner.astro';
+import CaseCard from '../components/CaseCard.astro';
+import { getCaseStudies } from '../lib/cms/content';
+
+const featuredCases = (await getCaseStudies()).slice(0, 2);
+
+const processSteps = [
+  { num: '01', title: 'Discover', desc: 'Deep research into your business, market, and audience.' },
+  { num: '02', title: 'Strategy', desc: 'Crafting a clear roadmap aligned with your goals.' },
+  { num: '03', title: 'Create', desc: 'Designing and building with precision and care.' },
+  { num: '04', title: 'Launch', desc: 'Deploying and optimizing for maximum impact.' },
+];
+
+const testimonials = [
+  {
+    quote: 'Vertex transformed our brand completely. The results exceeded every expectation we had set.',
+    name: 'Sarah Mitchell',
+    role: 'CEO, Nexora',
+    avatarImage:
+      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
+  },
+  {
+    quote: "Their strategic approach and design sensibility helped us capture a market we didn't think possible.",
+    name: 'James Chen',
+    role: 'Founder, Luminary',
+    avatarImage:
+      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
+  },
+  {
+    quote: 'Working with Vertex was a turning point for our company. Professional, creative, and truly invested.',
+    name: 'Amara Patel',
+    role: 'CMO, Strata',
+    avatarImage:
+      'https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=200&q=80',
+  },
+];
+---
+
+<Layout title="Home">
+  <section
+    class="relative min-h-screen flex items-center pt-[72px] overflow-hidden bg-gradient-to-br from-white via-brand-50 to-brand-100"
+  >
+    <div
+      class="pointer-events-none absolute -top-[30%] -right-[10%] w-[700px] h-[700px] rounded-full bg-[radial-gradient(circle,rgba(186,224,253,0.5)_0%,transparent_70%)]"
+    ></div>
+    <div
+      class="pointer-events-none absolute -bottom-[20%] -left-[5%] w-[400px] h-[400px] rounded-full bg-[radial-gradient(circle,rgba(119,192,250,0.25)_0%,transparent_70%)]"
+    ></div>
+
+    <div class="max-w-[1200px] mx-auto px-5 md:px-10 lg:px-10 relative z-10 py-16 md:py-0">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div>
+          <div
+            data-animate
+            class="inline-flex items-center gap-2.5 bg-white border border-brand-border rounded-full px-4 py-2 text-[0.8125rem] font-medium text-brand-slate shadow-brand-sm mb-7"
+          >
+            <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse-dot"></span>
+            Available for new projects
+          </div>
+
+          <h1 data-animate data-delay="1" class="font-display font-medium text-display-xl text-navy mb-6">
+            We Build <em class="not-italic italic text-brand-500">Brands</em> That{' '}
+            <em class="not-italic italic text-brand-500">Inspire</em> Growth
+          </h1>
+
+          <p
+            data-animate
+            data-delay="2"
+            class="text-[1.125rem] text-brand-muted leading-[1.75] mb-9 max-w-[500px]"
+          >
+            Strategic design and digital solutions that elevate businesses, engage audiences,
+            and drive meaningful results.
+          </p>
+
+          <div data-animate data-delay="3" class="flex flex-col sm:flex-row gap-4">
+            <a href="/case-studies" class="btn-primary">View Our Work -></a>
+            <a href="/contact" class="btn-outline">Get In Touch</a>
+          </div>
+
+          <div
+            data-animate
+            data-delay="4"
+            class="grid grid-cols-3 gap-5 mt-12 pt-12 border-t border-brand-border"
+          >
+            {[
+              { num: '150+', label: 'Projects Delivered' },
+              { num: '98%', label: 'Client Satisfaction' },
+              { num: '12yr', label: 'Industry Experience' },
+            ].map((s) => (
+              <div>
+                <p class="font-display text-[2.5rem] font-semibold text-navy leading-none mb-1">{s.num}</p>
+                <p class="text-[0.8125rem] text-brand-muted font-medium">{s.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div data-animate data-delay="2" class="hidden lg:block">
+          <div
+            class="relative rounded-[40px] h-[520px] bg-gradient-to-br from-brand-100 to-brand-200 shadow-brand-xl overflow-hidden"
+          >
+            <div class="absolute inset-6 bg-white rounded-[28px] flex flex-col overflow-hidden shadow-brand-sm">
+              <div class="bg-brand-50 border-b border-brand-border px-5 py-4 flex items-center gap-2 flex-shrink-0">
+                <span class="w-3 h-3 rounded-full bg-[#FF5F57]"></span>
+                <span class="w-3 h-3 rounded-full bg-[#FFBD2E]"></span>
+                <span class="w-3 h-3 rounded-full bg-[#28CA42]"></span>
+              </div>
+
+              <div class="p-6 flex flex-col gap-3 flex-1 overflow-hidden">
+                <div class="h-2 rounded-full bg-gradient-to-r from-brand-300 to-brand-400 w-3/4"></div>
+                <div class="h-2 rounded-full bg-brand-100 w-1/2"></div>
+
+                <div class="flex-1 rounded-xl bg-gradient-to-br from-brand-50 to-brand-100 p-4 grid grid-cols-2 gap-3">
+                  {[
+                    { label: 'Revenue Growth', value: '+240%' },
+                    { label: 'New Clients', value: '48' },
+                    { label: 'Conversion', value: '8.4%' },
+                    { label: 'Satisfaction', value: '98%' },
+                  ].map((m) => (
+                    <div class="bg-white rounded-xl p-3.5 shadow-brand-sm">
+                      <p class="text-[0.68rem] text-brand-muted font-medium mb-1">{m.label}</p>
+                      <p class="font-display text-[1.4rem] text-navy font-medium">{m.value}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div class="flex gap-2 flex-wrap">
+                  {['Strategy', 'Branding', 'Digital', 'Growth'].map((t) => (
+                    <span class="tag text-[0.7rem]">{t}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="border-y border-brand-border bg-off-white py-10">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-10">
+      <div class="flex items-center gap-8 overflow-x-auto scrollbar-hide justify-between">
+        <span class="text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-brand-light whitespace-nowrap flex-shrink-0">
+          Trusted by
+        </span>
+        {['Nexora', 'Luminary', 'Strata', 'Zenith Co.', 'Halcyon', 'Meridian'].map((c) => (
+          <span class="font-display text-[1.2rem] font-medium text-brand-light hover:text-brand-muted transition-colors duration-200 cursor-default flex-shrink-0">
+            {c}
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <section class="py-24 md:py-28">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-10">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-14">
+        <div>
+          <p data-animate class="section-label">What We Do</p>
+          <h2 data-animate data-delay="1" class="font-display font-medium text-display-lg text-navy">
+            Services Tailored<br />to Your Goals
+          </h2>
+        </div>
+        <a href="/services" data-animate class="btn-ghost whitespace-nowrap">All Services -></a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <ServiceCard
+          icon="brand-strategy"
+          title="Brand Strategy"
+          delay="1"
+          description="Compelling brand identities that resonate with your audience and stand the test of time."
+        />
+        <ServiceCard
+          icon="digital-design"
+          title="Digital Design"
+          delay="2"
+          description="Beautiful, functional digital experiences that convert visitors into loyal customers."
+        />
+        <ServiceCard
+          icon="growth-marketing"
+          title="Growth Marketing"
+          delay="3"
+          description="Data-driven strategies that amplify your reach and accelerate sustainable growth."
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-20">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-10">
+      <div class="bg-brand-50 rounded-[40px] px-8 md:px-16 py-16 md:py-18">
+        <div class="text-center mb-14">
+          <p data-animate class="section-label justify-center">Our Approach</p>
+          <h2 data-animate data-delay="1" class="font-display font-medium text-display-lg text-navy">
+            How We Work
+          </h2>
+        </div>
+        <ProcessSteps steps={processSteps} />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 md:py-28">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-10">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-14">
+        <div>
+          <p data-animate class="section-label">Recent Work</p>
+          <h2 data-animate data-delay="1" class="font-display font-medium text-display-lg text-navy">
+            Featured Projects
+          </h2>
+        </div>
+        <a href="/case-studies" data-animate class="btn-ghost whitespace-nowrap">All Case Studies -></a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {featuredCases.map((study, i) => (
+          <CaseCard study={study} delay={String(i + 1)} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 md:py-28 bg-off-white">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-10">
+      <div class="text-center mb-14">
+        <p data-animate class="section-label justify-center">Client Love</p>
+        <h2 data-animate data-delay="1" class="font-display font-medium text-display-lg text-navy">
+          What Our Clients Say
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        {testimonials.map((t, i) => (
+          <TestimonialCard {...t} delay={String(i + 1)} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 md:py-28">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-10">
+      <CTABanner
+        title="Ready to Elevate Your Business?"
+        description="Let's build something remarkable together. Schedule a free strategy call today."
+        btnLabel="Start a Project"
+      />
+    </div>
+  </section>
+</Layout>

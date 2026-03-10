@@ -1,0 +1,115 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { getBlogListingData } from '../../lib/cms/content';
+
+const { featured, rest, categories } = await getBlogListingData();
+---
+
+<Layout
+  title="Blog"
+  description="Perspectives on brand strategy, design, and the business of creativity from the Vertex team."
+>
+  <PageHero
+    eyebrow="Insights & Ideas"
+    title="The Vertex"
+    titleEm="Journal"
+    description="Perspectives on brand strategy, design trends, and the business of creativity from our team to yours."
+  />
+
+  <section class="py-24 md:py-28">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-10">
+      {featured && (
+        <a
+          href={`/blog/${featured.slug}`}
+          data-animate
+          class="group grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-10 items-center bg-brand-50 rounded-[40px] p-8 md:p-12 mb-16 transition-all duration-300 hover:shadow-brand-lg hover:bg-brand-100/50"
+        >
+          <div class="rounded-2xl overflow-hidden h-[300px] md:h-[380px] bg-brand-100">
+            <img
+              src={featured.image.src}
+              alt={featured.image.alt}
+              loading="eager"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+
+          <div>
+            <div class="flex items-center gap-4 mb-4">
+              <span class="tag">{featured.category}</span>
+              <span class="text-[0.8125rem] text-brand-muted">{featured.date}</span>
+            </div>
+            <h2 class="font-display text-[2.1rem] leading-[1.15] font-medium text-navy mb-4 group-hover:text-brand-600 transition-colors duration-200">
+              {featured.title}
+            </h2>
+            <p class="text-[1rem] text-brand-muted leading-relaxed mb-6">{featured.excerpt}</p>
+            <div class="flex items-center gap-3 mb-6">
+              {featured.authorImage && (
+                <img
+                  src={featured.authorImage}
+                  alt={`${featured.author} portrait`}
+                  loading="lazy"
+                  class="w-9 h-9 rounded-full object-cover"
+                />
+              )}
+              <span class="text-[0.875rem] text-brand-slate">
+                By <strong>{featured.author}</strong> · {featured.readTime}
+              </span>
+            </div>
+            <span class="btn-ghost group-hover:gap-3.5">Read Article</span>
+          </div>
+        </a>
+      )}
+
+      <div id="filter-bar" class="flex gap-2.5 flex-wrap mb-12">
+        {categories.map((cat, i) => (
+          <button
+            class={`filter-btn px-5 py-2 rounded-full border text-[0.8125rem] font-medium transition-all duration-200 cursor-pointer font-body ${
+              i === 0
+                ? 'bg-brand-500 text-white border-brand-500'
+                : 'bg-white text-brand-slate border-brand-border hover:bg-brand-500 hover:text-white hover:border-brand-500'
+            }`}
+            data-cat={cat}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      {rest.length > 0 ? (
+        <div id="post-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {rest.map((post, i) => (
+            <div data-post-cat={post.category}>
+              <BlogCard post={post} delay={String((i % 3) + 1)} />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p class="text-brand-muted">No blog posts are available yet.</p>
+      )}
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const filterBar = document.getElementById('filter-bar');
+  const postGrid = document.getElementById('post-grid');
+
+  filterBar?.querySelectorAll('.filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBar.querySelectorAll('.filter-btn').forEach((b) => {
+        b.classList.remove('bg-brand-500', 'text-white', 'border-brand-500');
+        b.classList.add('bg-white', 'text-brand-slate', 'border-brand-border');
+      });
+      btn.classList.add('bg-brand-500', 'text-white', 'border-brand-500');
+      btn.classList.remove('bg-white', 'text-brand-slate', 'border-brand-border');
+
+      const cat = (btn as HTMLElement).dataset.cat ?? 'All';
+
+      postGrid?.querySelectorAll<HTMLElement>('[data-post-cat]').forEach((el) => {
+        el.style.display = cat === 'All' || el.dataset.postCat === cat ? '' : 'none';
+      });
+    });
+  });
+</script>

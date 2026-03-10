@@ -1,0 +1,53 @@
+---
+import type { CaseStudy } from '../lib/cms/types';
+
+interface Props {
+  study: CaseStudy;
+  delay?: string;
+}
+
+const { study, delay } = Astro.props;
+---
+
+<a
+  href={`/case-studies/${study.slug}`}
+  data-animate
+  data-delay={delay}
+  class="group flex flex-col bg-white rounded-2xl border border-brand-border overflow-hidden card-hover"
+>
+  <!-- Image placeholder -->
+  <div
+    class="h-56 relative overflow-hidden bg-brand-50"
+  >
+    <img
+      src={study.image.src}
+      alt={study.image.alt}
+      loading="lazy"
+      class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-navy/25 via-transparent to-transparent"></div>
+  </div>
+
+  <!-- Body -->
+  <div class="p-6 flex flex-col flex-1">
+    <div class="flex items-center gap-2 flex-wrap mb-3">
+      <span class="tag">{study.industry}</span>
+      {study.stats[0] && (
+        <span class="result-chip">↑ {study.stats[0].value} {study.stats[0].label}</span>
+      )}
+    </div>
+
+    <h3 class="font-display text-[1.4rem] font-medium text-navy leading-snug mb-2 group-hover:text-brand-600 transition-colors duration-200">
+      {study.client} — {study.services[0]}
+    </h3>
+
+    <p class="text-sm text-brand-muted leading-relaxed flex-1 mb-4">{study.excerpt}</p>
+
+    <span
+      class="inline-flex items-center gap-2 text-brand-500 font-medium text-[0.875rem]
+             transition-all duration-200 group-hover:gap-3"
+    >
+      View Project <span class="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+    </span>
+  </div>
+</a>

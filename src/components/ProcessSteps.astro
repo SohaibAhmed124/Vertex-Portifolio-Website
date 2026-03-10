@@ -1,0 +1,38 @@
+---
+interface Step {
+  num: string;
+  title: string;
+  desc: string;
+}
+
+interface Props {
+  steps: Step[];
+}
+
+const { steps } = Astro.props;
+---
+
+<div class="relative grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0">
+  <!-- Connecting line (desktop only) -->
+  <div
+    class="hidden md:block absolute top-7 left-[12%] right-[12%] h-px
+           bg-gradient-to-r from-brand-300 to-brand-200 z-0"
+  ></div>
+
+  {steps.map((step, i) => (
+    <div data-animate data-delay={String(i + 1)} class="text-center relative z-10 flex flex-col items-center">
+      <!-- Number circle -->
+      <div
+        class="w-14 h-14 rounded-full bg-white border-2 border-brand-300
+               flex items-center justify-center mb-4
+               font-display text-xl font-semibold text-brand-600
+               shadow-brand-md transition-all duration-300
+               group-hover:border-brand-500 group-hover:shadow-brand-lg"
+      >
+        {step.num}
+      </div>
+      <p class="font-semibold text-[0.9375rem] text-navy mb-2">{step.title}</p>
+      <p class="text-[0.8125rem] text-brand-muted leading-relaxed px-2">{step.desc}</p>
+    </div>
+  ))}
+</div>

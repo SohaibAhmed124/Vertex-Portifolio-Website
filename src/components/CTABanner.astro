@@ -1,0 +1,53 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description: string;
+  btnLabel?: string;
+  btnHref?: string;
+}
+
+const {
+  eyebrow = "Let's Talk",
+  title,
+  description,
+  btnLabel = 'Start a Project',
+  btnHref = '/contact',
+} = Astro.props;
+---
+
+<div
+  class="relative overflow-hidden rounded-[40px] bg-gradient-brand px-8 md:px-16 py-16 md:py-20 text-center"
+>
+  <!-- Decorative circle -->
+  <div
+    class="pointer-events-none absolute -top-[40%] -right-[10%] w-[500px] h-[500px] rounded-full
+           bg-[radial-gradient(circle,rgba(255,255,255,0.08)_0%,transparent_70%)]"
+  ></div>
+
+  <p data-animate class="section-label justify-center" style="color:rgba(255,255,255,0.7)">{eyebrow}</p>
+
+  <h2
+    data-animate
+    data-delay="1"
+    class="font-display font-medium text-display-lg text-white mx-auto mb-4 mt-1"
+    style="max-width: 600px;"
+  >
+    {title}
+  </h2>
+
+  <p
+    data-animate
+    data-delay="2"
+    class="text-[1.0625rem] mb-9 mx-auto"
+    style="color:rgba(255,255,255,0.65);max-width:480px;"
+  >
+    {description}
+  </p>
+
+  <div data-animate data-delay="3">
+    <a href={btnHref} class="btn-white">
+      {btnLabel} <span class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+    </a>
+  </div>
+</div>

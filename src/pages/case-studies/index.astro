@@ -1,0 +1,111 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import { getCaseStudyListingData } from '../../lib/cms/content';
+
+const { featured, rest, filters } = await getCaseStudyListingData();
+---
+
+<Layout
+  title="Case Studies"
+  description="Real work, real results. A curated selection of projects that showcase our strategic and creative capabilities."
+>
+  <PageHero
+    eyebrow="Our Work"
+    title="Projects That"
+    titleEm="Moved"
+    titleAfter="the Needle"
+    description="Real work. Real results. A curated selection of projects that showcase our strategic and creative capabilities."
+  />
+
+  <section class="py-24 md:py-28">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-10">
+      {featured && (
+        <a
+          href={`/case-studies/${featured.slug}`}
+          data-animate
+          class="group grid grid-cols-1 lg:grid-cols-2 rounded-[40px] overflow-hidden border border-brand-border shadow-brand-lg mb-16 transition-all duration-300 hover:shadow-brand-xl hover:-translate-y-1"
+        >
+          <div class="p-10 md:p-14 bg-white flex flex-col justify-center">
+            <div class="flex gap-2.5 flex-wrap mb-5">
+              {featured.services.map((s) => <span class="tag">{s}</span>)}
+            </div>
+            <h2 class="font-display text-[2.4rem] leading-[1.15] font-medium text-navy mb-4 group-hover:text-brand-600 transition-colors duration-200">
+              {featured.title}
+            </h2>
+            <p class="text-[1rem] text-brand-muted leading-relaxed mb-8">{featured.excerpt}</p>
+
+            <div class="flex gap-8 mb-8">
+              {featured.stats.map((s) => (
+                <div>
+                  <p class="font-display text-[2rem] font-medium text-brand-600 leading-none mb-1">{s.value}</p>
+                  <p class="text-[0.8125rem] text-brand-muted">{s.label}</p>
+                </div>
+              ))}
+            </div>
+
+            <span class="btn-primary self-start">View Case Study</span>
+          </div>
+
+          <div class="h-[320px] lg:h-auto min-h-[320px] bg-brand-100 overflow-hidden">
+            <img
+              src={featured.image.src}
+              alt={featured.image.alt}
+              loading="eager"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+        </a>
+      )}
+
+      <div id="cs-filter" class="flex gap-2.5 flex-wrap mb-12">
+        {filters.map((filter, i) => (
+          <button
+            class={`cs-filter-btn px-5 py-2 rounded-full border text-[0.8125rem] font-medium transition-all duration-200 cursor-pointer font-body ${
+              i === 0
+                ? 'bg-brand-500 text-white border-brand-500'
+                : 'bg-white text-brand-slate border-brand-border hover:bg-brand-500 hover:text-white hover:border-brand-500'
+            }`}
+          >
+            {filter}
+          </button>
+        ))}
+      </div>
+
+      {rest.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {rest.map((study, i) => (
+            <div data-case-service={study.services.join('|')}>
+              <CaseCard study={study} delay={String((i % 3) + 1)} />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p class="text-brand-muted">No case studies are available yet.</p>
+      )}
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const filterBar = document.getElementById('cs-filter');
+  const caseCards = document.querySelectorAll<HTMLElement>('[data-case-service]');
+
+  filterBar?.querySelectorAll('.cs-filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBar.querySelectorAll('.cs-filter-btn').forEach((b) => {
+        b.classList.remove('bg-brand-500', 'text-white', 'border-brand-500');
+        b.classList.add('bg-white', 'text-brand-slate', 'border-brand-border');
+      });
+      btn.classList.add('bg-brand-500', 'text-white', 'border-brand-500');
+      btn.classList.remove('bg-white', 'text-brand-slate', 'border-brand-border');
+
+      const label = btn.textContent?.trim() ?? 'All Projects';
+      caseCards.forEach((card) => {
+        const services = card.dataset.caseService ?? '';
+        card.style.display = label === 'All Projects' || services.includes(label) ? '' : 'none';
+      });
+    });
+  });
+</script>

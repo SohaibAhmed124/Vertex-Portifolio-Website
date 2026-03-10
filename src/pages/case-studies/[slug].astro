@@ -1,0 +1,181 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import Icon from '../../components/Icon.astro';
+import Renderer from 'studiocms/Renderer';
+import { getCaseStudyBySlug, getNextCaseStudy } from '../../lib/cms/content';
+
+const slug = Astro.params.slug ?? '';
+const study = await getCaseStudyBySlug(slug);
+const nextStudy = study ? await getNextCaseStudy(study.slug, study.nextSlug) : undefined;
+
+if (!study) {
+  Astro.response.status = 404;
+}
+---
+
+<Layout
+  title={study?.title ?? 'Case Study Not Found'}
+  description={study?.tagline ?? 'The requested case study could not be found.'}
+>
+  {!study ? (
+    <section class="max-w-[800px] mx-auto px-5 md:px-10 py-32">
+      <h1 class="font-display text-[2.5rem] text-navy mb-4">Case Study Not Found</h1>
+      <p class="text-brand-muted mb-6">This case study does not exist or has not been published yet.</p>
+      <a href="/case-studies" class="btn-primary">Back to Work</a>
+    </section>
+  ) : (
+    <>
+      <section class="bg-gradient-to-br from-white via-brand-50 to-brand-100 pt-32 pb-12">
+        <div class="max-w-[1200px] mx-auto px-5 md:px-10">
+          <a
+            href="/case-studies"
+            class="inline-flex items-center gap-2 text-brand-500 font-medium text-[0.875rem] mb-8 transition-all duration-200 hover:gap-3"
+          >
+            Back to Work
+          </a>
+
+          <div class="flex gap-2.5 flex-wrap mb-5">
+            {study.services.map((service) => <span class="tag">{service}</span>)}
+          </div>
+
+          <h1
+            class="font-display font-medium text-navy mb-5 leading-[1.1]"
+            style="font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: -0.02em; max-width: 840px;"
+          >
+            {study.title}
+          </h1>
+
+          <p class="text-[1.125rem] text-brand-muted leading-[1.75] max-w-[560px]">
+            {study.tagline}
+          </p>
+        </div>
+      </section>
+
+      <div class="w-full h-[360px] md:h-[480px] bg-brand-100">
+        <img src={study.image.src} alt={study.image.alt} loading="eager" class="w-full h-full object-cover" />
+      </div>
+
+      <div class="max-w-[1200px] mx-auto px-5 md:px-10 pb-24 md:pb-28">
+        {study.overview && (
+          <div data-animate class="grid grid-cols-2 md:grid-cols-4 gap-6 p-8 md:p-10 bg-brand-50 rounded-3xl my-14">
+            {study.overview.map((item) => (
+              <div class="text-center">
+                <p class="text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-brand-muted mb-2">{item.label}</p>
+                <p class="font-display text-[1.25rem] font-medium text-navy">{item.value}</p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {study.challenge && (
+          <div data-animate class="py-12 border-b border-brand-border">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+              <div>
+                <p class="section-label mb-4">The Challenge</p>
+                <h2 class="font-display text-[2rem] font-medium text-navy mb-5">A Brand That Had Outgrown Itself</h2>
+                <p class="text-[1rem] text-brand-slate leading-[1.8] mb-5">{study.challenge}</p>
+              </div>
+
+              {study.challengePoints && (
+                <div data-animate data-delay="1" class="bg-brand-50 rounded-2xl p-8">
+                  <h3 class="font-display text-[1.2rem] font-medium text-navy mb-6">Key Challenges</h3>
+                  <ul class="space-y-4">
+                    {study.challengePoints.map((point, i) => (
+                      <li class="flex gap-3.5 items-start">
+                        <span class="text-brand-500 font-semibold text-sm leading-7 flex-shrink-0">0{i + 1}</span>
+                        <span class="text-[0.9rem] text-brand-slate leading-relaxed">{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {study.solution && (
+          <div data-animate class="py-12 border-b border-brand-border">
+            <p class="section-label mb-4">The Solution</p>
+            <h2 class="font-display text-[2rem] font-medium text-navy mb-4">A Complete Strategic Reinvention</h2>
+            <p class="text-[1rem] text-brand-slate leading-[1.8] mb-10 max-w-[720px]">{study.solution}</p>
+
+            {study.solutionItems && (
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {study.solutionItems.map((item, i) => (
+                  <div
+                    data-animate
+                    data-delay={String(i + 1)}
+                    class="bg-brand-50 rounded-2xl p-7 transition-all duration-300 hover:shadow-brand-lg hover:-translate-y-1"
+                  >
+                    <div class="w-12 h-12 rounded-2xl bg-white mb-4 flex items-center justify-center shadow-brand-sm">
+                      <Icon name={item.icon} class="w-5 h-5 text-brand-600" title={item.title} />
+                    </div>
+                    <p class="font-semibold text-navy mb-2">{item.title}</p>
+                    <p class="text-[0.875rem] text-brand-muted leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {study.results && (
+          <div data-animate class="py-12">
+            <p class="section-label mb-4">The Results</p>
+            <h2 class="font-display text-[2rem] font-medium text-navy mb-10">Numbers That Tell the Story</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {study.results.map((result, i) => (
+                <div
+                  data-animate
+                  data-delay={String(i + 1)}
+                  class="text-center bg-brand-50 rounded-2xl p-8 md:p-10 transition-all duration-300 hover:shadow-brand-lg hover:-translate-y-1"
+                >
+                  <p class="font-display text-[3rem] font-semibold text-brand-600 leading-none mb-2">{result.num}</p>
+                  <p class="text-[0.875rem] text-brand-muted">{result.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {study.pageData?.defaultContent?.content && (
+          <div data-animate class="py-12 border-t border-brand-border">
+            <p class="section-label mb-4">Project Notes</p>
+            <div class="cms-copy">
+              <Renderer data={study.pageData} />
+            </div>
+          </div>
+        )}
+
+        {nextStudy && (
+          <a
+            href={`/case-studies/${nextStudy.slug}`}
+            data-animate
+            class="group flex flex-col sm:flex-row justify-between items-start sm:items-center gap-5 bg-brand-50 rounded-[40px] p-10 md:p-12 mt-14 transition-all duration-300 hover:shadow-brand-lg hover:bg-brand-100/50"
+          >
+            <div>
+              <p class="text-[0.8125rem] text-brand-muted font-semibold uppercase tracking-[0.06em] mb-2">Next Project</p>
+              <h3 class="font-display text-[1.75rem] font-medium text-navy group-hover:text-brand-600 transition-colors duration-200">
+                {nextStudy.title}
+              </h3>
+            </div>
+            <span class="btn-primary flex-shrink-0">View Case Study</span>
+          </a>
+        )}
+      </div>
+
+      <section class="pb-24 md:pb-28">
+        <div class="max-w-[1200px] mx-auto px-5 md:px-10">
+          <CTABanner
+            eyebrow="Start a Project"
+            title="Ready to Get Results Like These?"
+            description="Tell us about your challenges. We'd love to help you solve them."
+            btnLabel="Let's Talk"
+          />
+        </div>
+      </section>
+    </>
+  )}
+</Layout>

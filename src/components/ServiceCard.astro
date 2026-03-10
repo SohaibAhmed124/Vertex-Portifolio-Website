@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  icon: string;
+  title: string;
+  description: string;
+  tags?: string[];
+  delay?: string;
+}
+
+const { icon, title, description, tags = [], delay } = Astro.props;
+---
+
+<div
+  data-animate
+  data-delay={delay}
+  class="service-card group relative bg-white border border-brand-border rounded-2xl p-9
+         transition-all duration-300 hover:shadow-brand-lg hover:-translate-y-1 hover:border-brand-200
+         overflow-hidden"
+>
+  <!-- Animated accent line -->
+  <div class="service-card-line"></div>
+
+  <!-- Icon -->
+  <div class="w-13 h-13 rounded-[14px] bg-brand-50 flex items-center justify-center text-2xl mb-5 w-[52px] h-[52px]
+              transition-transform duration-300 group-hover:scale-110">
+    <Icon name={icon} class="w-6 h-6 text-brand-600" title={title} />
+  </div>
+
+  <h3 class="font-display text-2xl font-medium text-navy mb-2.5">{title}</h3>
+  <p class="text-[1rem] text-brand-slate leading-[1.8] mb-5">{description}</p>
+
+  {tags.length > 0 && (
+    <div class="flex gap-2 flex-wrap">
+      {tags.map((tag) => <span class="tag">{tag}</span>)}
+    </div>
+  )}
+</div>

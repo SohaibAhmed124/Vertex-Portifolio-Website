@@ -1,0 +1,100 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import CTABanner from '../components/CTABanner.astro';
+
+const services = [
+  {
+    icon: 'brand-strategy', title: 'Brand Strategy',
+    description: 'Comprehensive brand development including positioning, identity systems, tone of voice, and messaging frameworks that resonate and endure.',
+    tags: ['Identity', 'Positioning'],
+  },
+  {
+    icon: 'digital-design', title: 'Digital Design',
+    description: 'Beautiful, intuitive web and app designs crafted with UX best practices, converting visitors into loyal, long-term customers.',
+    tags: ['UI/UX', 'Web Design'],
+  },
+  {
+    icon: 'growth-marketing', title: 'Growth Marketing',
+    description: 'Data-driven marketing strategies spanning SEO, paid media, content, and analytics that accelerate sustainable business growth.',
+    tags: ['SEO', 'Paid Media'],
+  },
+  {
+    icon: 'content-strategy', title: 'Content Strategy',
+    description: 'Compelling content ecosystems that educate, engage, and convert — from editorial calendars to full content production.',
+    tags: ['Editorial', 'Copywriting'],
+  },
+  {
+    icon: 'market-research', title: 'Market Research',
+    description: 'Deep market intelligence, competitive analysis, and audience insights that inform smarter strategy and reduce risk.',
+    tags: ['Research', 'Analytics'],
+  },
+  {
+    icon: 'product-launch', title: 'Product Launch',
+    description: 'Full-stack launch strategy and execution that creates market momentum, press coverage, and a strong first impression.',
+    tags: ['GTM', 'PR Strategy'],
+  },
+];
+
+const processSteps = [
+  { num: '01', title: 'Discovery',   desc: 'Stakeholder interviews, audits, and competitive landscape analysis.' },
+  { num: '02', title: 'Blueprint',   desc: 'Strategic frameworks, wireframes, and creative direction.' },
+  { num: '03', title: 'Production',  desc: 'Iterative design and build with client feedback cycles.' },
+  { num: '04', title: 'Launch & Grow', desc: 'Deployment, measurement, and continuous optimisation.' },
+];
+---
+
+<Layout title="Services" description="Expert creative and strategic services for modern businesses — brand strategy, digital design, growth marketing and more.">
+
+  <PageHero
+    eyebrow="What We Offer"
+    title="Expert Services for"
+    titleEm="Modern"
+    titleAfter="Businesses"
+    description="End-to-end solutions that transform ideas into impactful realities — from strategy to execution."
+  />
+
+  <!-- Services grid -->
+  <section class="py-24 md:py-28">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mb-20">
+        {services.map((s, i) => (
+          <ServiceCard
+            icon={s.icon}
+            title={s.title}
+            description={s.description}
+            tags={s.tags}
+            delay={String((i % 3) + 1)}
+          />
+        ))}
+      </div>
+
+      <!-- Process -->
+      <div class="text-center mb-14">
+        <p data-animate class="section-label justify-center">Our Process</p>
+        <h2 data-animate data-delay="1" class="font-display font-medium text-display-lg text-navy">
+          How Every Project Unfolds
+        </h2>
+      </div>
+
+      <div class="bg-brand-50 rounded-[40px] px-8 md:px-16 py-16">
+        <ProcessSteps steps={processSteps} />
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="pb-24 md:pb-28">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-10">
+      <CTABanner
+        eyebrow="Get Started"
+        title="Let's Discuss Your Project"
+        description="Get a free consultation and discover how we can help you grow."
+        btnLabel="Book a Call →"
+      />
+    </div>
+  </section>
+
+</Layout>

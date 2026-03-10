@@ -1,0 +1,35 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  titleEm?: string;       // italic highlighted word
+  titleAfter?: string;    // text after the highlighted word
+  description: string;
+}
+
+const { eyebrow, title, titleEm, titleAfter, description } = Astro.props;
+---
+
+<section class="bg-gradient-to-br from-white via-brand-50 to-brand-100 pt-36 pb-20 text-center">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-10">
+    <div data-animate class="section-label justify-center mb-5">{eyebrow}</div>
+
+    <h1
+      data-animate
+      data-delay="1"
+      class="font-display font-medium text-display-xl text-navy mx-auto mb-5"
+      style="max-width: 720px;"
+    >
+      {title}{titleEm && <em class="italic text-brand-500"> {titleEm}</em>}{titleAfter && ` ${titleAfter}`}
+    </h1>
+
+    <p
+      data-animate
+      data-delay="2"
+      class="text-[1.125rem] text-brand-muted leading-[1.75] mx-auto"
+      style="max-width: 520px;"
+    >
+      {description}
+    </p>
+  </div>
+</section>
